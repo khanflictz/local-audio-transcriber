@@ -1,0 +1,20 @@
+target-version = "py312"
+line-length = 140
+extend-exclude = ["build"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "B", "S", "UP", "PLE"]
+ignore = [
+  "E731",  # small lambdas are used on purpose in numeric code
+  "E741",
+  "B007", "B023",  # small helpers in loops are always called within the same turn of the loop
+  "B904", "B905",
+  "S101", "S110", "S112",
+  "S311",  # random numbers here are never used for security
+  "S603", "S607",  # helper programs are run with argument lists, never through a shell
+  "S608",  # SQL is only ever built from integers, constants and '?' placeholders
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["S", "E402", "B"]
+"{engine,scripts}/*" = ["E402"]

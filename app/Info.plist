@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>LocalAudioTranscriber</string>
+<key>CFBundleName</key><string>Local Audio Transcriber</string>
+<key>CFBundleDisplayName</key><string>Local Audio Transcriber</string>
+<key>CFBundleIdentifier</key><string>io.github.khanflictz.local-audio-transcriber</string>
+<key>CFBundleIconFile</key><string>AppIcon.icns</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>6</string>
+<key>CFBundleShortVersionString</key><string>1.6.0</string>
+<key>LSMinimumSystemVersion</key><string>14.0</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.productivity</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSDocumentsFolderUsageDescription</key><string>Save local recordings, transcripts and searchable history in Documents/LocalAudioTranscriber.</string>
+<key>NSDownloadsFolderUsageDescription</key><string>Read the recordings you choose and reuse downloaded Whisper models.</string>
+<key>NSDesktopFolderUsageDescription</key><string>Read selected recordings from your Desktop.</string>
+<key>CFBundleDocumentTypes</key><array><dict>
+<key>CFBundleTypeName</key><string>Audio or Video</string>
+<key>CFBundleTypeRole</key><string>Viewer</string>
+<key>LSHandlerRank</key><string>Alternate</string>
+<key>LSItemContentTypes</key><array><string>public.audio</string><string>public.movie</string><string>public.video</string><string>org.xiph.ogg-audio</string><string>org.xiph.opus</string></array>
+</dict></array>
+</dict></plist>

@@ -1,0 +1,48 @@
+# Built or downloaded
+/build/
+/assets/
+/.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.coverage
+htmlcov/
+
+# AI model weights and helper programs
+*.gguf
+*.bin
+*.npz
+*.jit
+*.onnx
+*.safetensors
+whisper-cli
+
+# Libraries, transcripts, keys and logs. These hold personal data and must never be committed.
+*.sqlite
+*.sqlite-*
+*.log
+*.srt
+*.vtt
+*.docx
+*.pdf
+.env
+.env.*
+*.pem
+*.p12
+*.key
+config/config.json
+
+# Sound and video
+*.wav
+*.mp3
+*.m4a
+*.opus
+*.ogg
+*.flac
+*.aiff
+*.mov
+*.mp4
+
+.DS_Store
+.vscode/
+.idea/

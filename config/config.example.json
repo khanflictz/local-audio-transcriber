@@ -1,0 +1,4 @@
+{
+  "llama_server": "/opt/homebrew/bin/llama-server",
+  "chat_model": "~/Library/Application Support/LocalAudioTranscriber/Models/Qwen3.5-4B-Q4_K_M.gguf"
+}
