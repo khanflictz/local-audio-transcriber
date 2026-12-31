@@ -23,6 +23,14 @@ A macOS app around [whisper.cpp](https://github.com/ggml-org/whisper.cpp) for vo
 
 ![Timestamps on, with a Hindi recording](docs/images/timestamps.png)
 
+## Languages
+
+Whisper knows about 100 languages, and **Automatic** can detect any of them. Translation is into English only.
+
+The menu also lists 23 to choose yourself: Arabic, Bengali, Chinese, English, French, German, Gujarati, Hindi, Indonesian, Italian, Japanese, Korean, Malay, Marathi, Persian, Portuguese, Punjabi, Russian, Spanish, Tamil, Telugu, Turkish and Urdu.
+
+**Mixed languages** is for recordings that switch language. **Dakhni + English** is for Hyderabadi Urdu. Accuracy differs a lot between languages, and is usually lower for less common ones.
+
 ## How it fits together
 
 ```mermaid
@@ -51,29 +59,78 @@ Swift 5 (SwiftUI, AVFoundation, CryptoKit, Metal through ggml) · Python 3.12 wi
 
 ## Install
 
-You need an Apple silicon Mac with macOS 14 or newer, Xcode command line tools and [Homebrew](https://brew.sh). The two Whisper models take 3.6 GB, and the optional language model 2.7 GB. It was developed on an M3 Pro with 18 GB of memory and has only been run on macOS 26.
+### What you need
+
+| | |
+|---|---|
+| **Mac** | Apple silicon (M1 or newer), macOS 14 or newer. Windows and Intel Macs do not work. |
+| **Memory** | Developed on an M3 Pro with 18 GB. Other sizes are untested; with less memory, start with the small model. |
+| **Free disk space** | About 10 GB, or 15 GB with local AI (an estimate, with room for the tools). The code is about 2 MB, the two Whisper models take 3.6 GB, and the optional language model 2.7 GB. |
+
+It has only been run on macOS 26.
+
+### Steps
+
+Run these in order, in the same Terminal window.
+
+**1. Apple's command line tools.** Skip this if you have them.
+
+```bash
+xcode-select --install
+```
+
+**2. Homebrew.** Follow [brew.sh](https://brew.sh), including the "Next steps" it prints at the end. Then:
 
 ```bash
 brew install python@3.12 ffmpeg cmake
 ```
 
-Homebrew's Python has no NumPy, so the scripts need a virtual environment. The built app carries its own copy.
+**3. Get the code.**
+
+```bash
+git clone https://github.com/khanflictz/local-audio-transcriber.git && cd local-audio-transcriber
+```
+
+**4. Set up Python.** Homebrew's Python has no NumPy, so the scripts need a virtual environment. The built app carries its own copy.
 
 ```bash
 python3.12 -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
 ```
 
+**5. Get the speech detector and build Whisper.**
+
 ```bash
 python scripts/fetch_assets.py && scripts/build_whisper.sh
 ```
+
+**6. Build and install the app.**
 
 ```bash
 ./build.sh && ./install.sh
 ```
 
+**7. Open it.** It is in the Applications folder inside your home folder.
+
+```bash
+open ~/Applications/"Local Audio Transcriber.app"
+```
+
 The app downloads a Whisper model the first time it is needed. To get all models at once, run `python scripts/fetch_assets.py --models`. Every download is checked against a SHA-256 in the source. The app is signed for your own Mac only; it is not notarized by Apple.
 
-**Local AI (optional):** `brew install llama.cpp`, then get the models as above. To use another program or GGUF model, copy [config/config.example.json](config/config.example.json) to `~/Library/Application Support/LocalAudioTranscriber/config.json` and edit it.
+**Local AI (optional):** `brew install llama.cpp`, then run `python scripts/fetch_assets.py --models`. To use another program or GGUF model, copy [config/config.example.json](config/config.example.json) to `~/Library/Application Support/LocalAudioTranscriber/config.json` and edit it.
+
+### If something goes wrong
+
+| Message | What to do |
+|---|---|
+| `brew: command not found` | Do the "Next steps" that Homebrew printed, then open a new Terminal window. |
+| `numpy is missing`, or `python: command not found` | You are in a new Terminal window. Go to the project folder and run `source .venv/bin/activate`. |
+| `assets/... is missing` | Run step 5 again. |
+| `Run ./build.sh first.` | Run step 6 again. |
+
+**Update:** in the project folder, run `git pull`, then steps 4 to 6 again.
+
+**Remove:** delete the app and `~/Library/Application Support/LocalAudioTranscriber` (models and settings). Your transcripts are in `~/Documents/LocalAudioTranscriber`; delete that folder only if you do not want them.
 
 ### Try it with computer voices
 
