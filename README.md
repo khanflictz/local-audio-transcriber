@@ -69,6 +69,8 @@ Swift 5 (SwiftUI, AVFoundation, CryptoKit, Metal through ggml) · Python 3.12 wi
 
 It has only been run on macOS 26.
 
+**Using an AI helper?** Ask it to read [AGENTS.md](AGENTS.md) first. It lists the setup, the commands and the rules in one short page.
+
 ### Steps
 
 Run these in order, in the same Terminal window.
@@ -174,7 +176,7 @@ tests/integration.sh
 - **34 unit tests** run on any system: speech windows, the speech detector's arithmetic, the local AI step with a pretend model, download checks and scoring.
 - **52 macOS checks** use the built app's own files and speech made by `say`: nine file formats, exports, search, damaged output, cancelling, caching, and real transcription with the small model. Without that model, nine of them are skipped and reported as skipped.
 
-CI runs Ruff, Bandit, pip-audit, Gitleaks and a script that refuses models, media and personal paths. Actions are pinned to commits. CodeQL and the macOS build run once the repository is public.
+CI runs Ruff, Bandit, pip-audit, Gitleaks and a script that refuses models, media and personal paths. Actions are pinned to commits. CodeQL scans the Python code, and a macOS job builds the app and runs every test.
 
 Speed and word errors on computer voices: [docs/BENCHMARKS.md](docs/BENCHMARKS.md).
 
